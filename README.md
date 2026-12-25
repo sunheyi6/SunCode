@@ -170,6 +170,19 @@ System Prompt 按照 maka-agent 风格组织，最大化 Anthropic 的 Prompt Ca
 
 同一会话内的多轮对话，静态前缀只需首次写入缓存（~125% 成本），后续每轮按 10% 读取。`cacheRetention: 'long'` 启用 1 小时 TTL。
 
+## 评测
+
+在 Terminal-Bench 2.0 固定 20 题子集（每题 2 次尝试，模型 `opencode-go/deepseek-v4.1-flash`）上的公开成绩单：
+
+| 实验组 | 有效 trial | 通过 | 通过率 | Infra 失败 | 成本 (USD) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| SunCode | 40 | 31 | 77.5% | 26 | n/a |
+| OpenCode（Harbor 内置） | 40 | 36 | 90.0% | 0 | 0.4591 |
+
+- 完整结果与方法说明：[docs/eval/suncode-terminal-bench-2.md](docs/eval/suncode-terminal-bench-2.md)
+- 脱敏逐 trial 证据：[eval/scorecard-v1.json](eval/scorecard-v1.json) · 渲染版：[eval/scorecard-v1.md](eval/scorecard-v1.md)
+- 固定题单：[eval/terminal-bench-2-subset-v1.json](eval/terminal-bench-2-subset-v1.json)
+
 ## 技术栈
 
 - **运行时**: Bun / Node.js 22

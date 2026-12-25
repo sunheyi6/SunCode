@@ -1,0 +1,1368 @@
+{
+  "schemaVersion": "suncode.terminal_bench_scorecard.v1",
+  "generatedAt": "2026-12-25T02:49:01.608Z",
+  "jobs": [
+    {
+      "label": "SunCode",
+      "jobDir": "jobs/terminal-bench-scorecard-v1/suncode",
+      "trials": [
+        {
+          "taskName": "terminal-bench/bn-fit-modify",
+          "trialName": "bn-fit-modify__eFSpjUJ",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 81278,
+          "cacheTokens": 30080,
+          "outputTokens": 6658,
+          "costUsd": null,
+          "durationMs": 138865
+        },
+        {
+          "taskName": "terminal-bench/bn-fit-modify",
+          "trialName": "bn-fit-modify__yNZu2hz",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 99464,
+          "cacheTokens": 32384,
+          "outputTokens": 11338,
+          "costUsd": null,
+          "durationMs": 181135
+        },
+        {
+          "taskName": "terminal-bench/break-filter-js-from-html",
+          "trialName": "break-filter-js-from-html__FJnNpRL",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 25997,
+          "cacheTokens": 10496,
+          "outputTokens": 2487,
+          "costUsd": null,
+          "durationMs": 64242
+        },
+        {
+          "taskName": "terminal-bench/break-filter-js-from-html",
+          "trialName": "break-filter-js-from-html__kFgcJa9",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 206969,
+          "cacheTokens": 34432,
+          "outputTokens": 10805,
+          "costUsd": null,
+          "durationMs": 155286
+        },
+        {
+          "taskName": "terminal-bench/build-cython-ext",
+          "trialName": "build-cython-ext__H3HqLKQ",
+          "reward": null,
+          "infraError": true,
+          "inputTokens": 0,
+          "cacheTokens": 0,
+          "outputTokens": 0,
+          "costUsd": null,
+          "durationMs": 26632
+        },
+        {
+          "taskName": "terminal-bench/build-cython-ext",
+          "trialName": "build-cython-ext__TfvZVmy",
+          "reward": null,
+          "infraError": true,
+          "inputTokens": 0,
+          "cacheTokens": 0,
+          "outputTokens": 0,
+          "costUsd": null,
+          "durationMs": 49011
+        },
+        {
+          "taskName": "terminal-bench/build-cython-ext",
+          "trialName": "build-cython-ext__363TTuc",
+          "reward": null,
+          "infraError": true,
+          "inputTokens": 0,
+          "cacheTokens": 0,
+          "outputTokens": 0,
+          "costUsd": null,
+          "durationMs": 32124
+        },
+        {
+          "taskName": "terminal-bench/build-cython-ext",
+          "trialName": "build-cython-ext__448P26t",
+          "reward": null,
+          "infraError": true,
+          "inputTokens": 0,
+          "cacheTokens": 0,
+          "outputTokens": 0,
+          "costUsd": null,
+          "durationMs": 30976
+        },
+        {
+          "taskName": "terminal-bench/build-cython-ext",
+          "trialName": "build-cython-ext__hdiCKzF",
+          "reward": null,
+          "infraError": true,
+          "inputTokens": 0,
+          "cacheTokens": 0,
+          "outputTokens": 0,
+          "costUsd": null,
+          "durationMs": 261876
+        },
+        {
+          "taskName": "terminal-bench/build-cython-ext",
+          "trialName": "build-cython-ext__yz5F9xw",
+          "reward": null,
+          "infraError": true,
+          "inputTokens": 0,
+          "cacheTokens": 0,
+          "outputTokens": 0,
+          "costUsd": null,
+          "durationMs": 171319
+        },
+        {
+          "taskName": "terminal-bench/build-cython-ext",
+          "trialName": "build-cython-ext__E6upCaX",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 1341077,
+          "cacheTokens": 100352,
+          "outputTokens": 13913,
+          "costUsd": null,
+          "durationMs": 325212
+        },
+        {
+          "taskName": "terminal-bench/build-cython-ext",
+          "trialName": "build-cython-ext__jtpSKj7",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 2837367,
+          "cacheTokens": 151552,
+          "outputTokens": 23970,
+          "costUsd": null,
+          "durationMs": 513129
+        },
+        {
+          "taskName": "terminal-bench/caffe-cifar-10",
+          "trialName": "caffe-cifar-10__8vWu5sZ",
+          "reward": null,
+          "infraError": true,
+          "inputTokens": 0,
+          "cacheTokens": 0,
+          "outputTokens": 0,
+          "costUsd": null,
+          "durationMs": 26111
+        },
+        {
+          "taskName": "terminal-bench/caffe-cifar-10",
+          "trialName": "caffe-cifar-10__9nB6RHK",
+          "reward": null,
+          "infraError": true,
+          "inputTokens": 0,
+          "cacheTokens": 0,
+          "outputTokens": 0,
+          "costUsd": null,
+          "durationMs": 18595
+        },
+        {
+          "taskName": "terminal-bench/caffe-cifar-10",
+          "trialName": "caffe-cifar-10__KMa8MeB",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 3106854,
+          "cacheTokens": 195584,
+          "outputTokens": 29209,
+          "costUsd": null,
+          "durationMs": 2290744
+        },
+        {
+          "taskName": "terminal-bench/caffe-cifar-10",
+          "trialName": "caffe-cifar-10__Q8KHjTZ",
+          "reward": null,
+          "infraError": true,
+          "inputTokens": 0,
+          "cacheTokens": 0,
+          "outputTokens": 0,
+          "costUsd": null,
+          "durationMs": 581202
+        },
+        {
+          "taskName": "terminal-bench/caffe-cifar-10",
+          "trialName": "caffe-cifar-10__2jdjXLn",
+          "reward": null,
+          "infraError": true,
+          "inputTokens": 0,
+          "cacheTokens": 0,
+          "outputTokens": 0,
+          "costUsd": null,
+          "durationMs": 771901
+        },
+        {
+          "taskName": "terminal-bench/caffe-cifar-10",
+          "trialName": "caffe-cifar-10__gqUHFnZ",
+          "reward": null,
+          "infraError": true,
+          "inputTokens": 0,
+          "cacheTokens": 0,
+          "outputTokens": 0,
+          "costUsd": null,
+          "durationMs": 1404114
+        },
+        {
+          "taskName": "terminal-bench/caffe-cifar-10",
+          "trialName": "caffe-cifar-10__6ML5qbs",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 6374931,
+          "cacheTokens": 226048,
+          "outputTokens": 45375,
+          "costUsd": null,
+          "durationMs": 2059553
+        },
+        {
+          "taskName": "terminal-bench/configure-git-webserver",
+          "trialName": "configure-git-webserver__5vsHejS",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 219145,
+          "cacheTokens": 48128,
+          "outputTokens": 7734,
+          "costUsd": null,
+          "durationMs": 186975
+        },
+        {
+          "taskName": "terminal-bench/configure-git-webserver",
+          "trialName": "configure-git-webserver__wBXMp8E",
+          "reward": 0,
+          "infraError": false,
+          "inputTokens": 145587,
+          "cacheTokens": 41088,
+          "outputTokens": 8289,
+          "costUsd": null,
+          "durationMs": 197662
+        },
+        {
+          "taskName": "terminal-bench/count-dataset-tokens",
+          "trialName": "count-dataset-tokens__hMKiB3z",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 453596,
+          "cacheTokens": 57088,
+          "outputTokens": 18715,
+          "costUsd": null,
+          "durationMs": 537890
+        },
+        {
+          "taskName": "terminal-bench/count-dataset-tokens",
+          "trialName": "count-dataset-tokens__jnEndgu",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 2375613,
+          "cacheTokens": 113152,
+          "outputTokens": 34536,
+          "costUsd": null,
+          "durationMs": 543622
+        },
+        {
+          "taskName": "terminal-bench/distribution-search",
+          "trialName": "distribution-search__VD6uMfm",
+          "reward": null,
+          "infraError": true,
+          "inputTokens": 0,
+          "cacheTokens": 0,
+          "outputTokens": 0,
+          "costUsd": null,
+          "durationMs": 94205
+        },
+        {
+          "taskName": "terminal-bench/distribution-search",
+          "trialName": "distribution-search__VJKMs7u",
+          "reward": null,
+          "infraError": true,
+          "inputTokens": 0,
+          "cacheTokens": 0,
+          "outputTokens": 0,
+          "costUsd": null,
+          "durationMs": 21397
+        },
+        {
+          "taskName": "terminal-bench/distribution-search",
+          "trialName": "distribution-search__dLoafCo",
+          "reward": null,
+          "infraError": true,
+          "inputTokens": 0,
+          "cacheTokens": 0,
+          "outputTokens": 0,
+          "costUsd": null,
+          "durationMs": 45403
+        },
+        {
+          "taskName": "terminal-bench/distribution-search",
+          "trialName": "distribution-search__wkU3uMs",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 74433,
+          "cacheTokens": 21504,
+          "outputTokens": 9314,
+          "costUsd": null,
+          "durationMs": 134068
+        },
+        {
+          "taskName": "terminal-bench/distribution-search",
+          "trialName": "distribution-search__m8eFS6g",
+          "reward": null,
+          "infraError": true,
+          "inputTokens": 0,
+          "cacheTokens": 0,
+          "outputTokens": 0,
+          "costUsd": null,
+          "durationMs": 23589
+        },
+        {
+          "taskName": "terminal-bench/distribution-search",
+          "trialName": "distribution-search__AKdAaYY",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 43660,
+          "cacheTokens": 16128,
+          "outputTokens": 5155,
+          "costUsd": null,
+          "durationMs": 83380
+        },
+        {
+          "taskName": "terminal-bench/kv-store-grpc",
+          "trialName": "kv-store-grpc__DLqo5pF",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 82567,
+          "cacheTokens": 32000,
+          "outputTokens": 4083,
+          "costUsd": null,
+          "durationMs": 103750
+        },
+        {
+          "taskName": "terminal-bench/kv-store-grpc",
+          "trialName": "kv-store-grpc__u3L4x6o",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 45433,
+          "cacheTokens": 21504,
+          "outputTokens": 2985,
+          "costUsd": null,
+          "durationMs": 101219
+        },
+        {
+          "taskName": "terminal-bench/mailman",
+          "trialName": "mailman__aKkLbur",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 2009593,
+          "cacheTokens": 40960,
+          "outputTokens": 21467,
+          "costUsd": null,
+          "durationMs": 559435
+        },
+        {
+          "taskName": "terminal-bench/mailman",
+          "trialName": "mailman__rtJqJ8G",
+          "reward": null,
+          "infraError": true,
+          "inputTokens": 0,
+          "cacheTokens": 0,
+          "outputTokens": 0,
+          "costUsd": null,
+          "durationMs": 47978
+        },
+        {
+          "taskName": "terminal-bench/mailman",
+          "trialName": "mailman__RmyaKJV",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 952580,
+          "cacheTokens": 83712,
+          "outputTokens": 12900,
+          "costUsd": null,
+          "durationMs": 313544
+        },
+        {
+          "taskName": "terminal-bench/make-mips-interpreter",
+          "trialName": "make-mips-interpreter__26Ueqq8",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 2532501,
+          "cacheTokens": 65792,
+          "outputTokens": 73137,
+          "costUsd": null,
+          "durationMs": 603134
+        },
+        {
+          "taskName": "terminal-bench/make-mips-interpreter",
+          "trialName": "make-mips-interpreter__MhkXUQ5",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 4112741,
+          "cacheTokens": 118272,
+          "outputTokens": 80466,
+          "costUsd": null,
+          "durationMs": 776383
+        },
+        {
+          "taskName": "terminal-bench/mcmc-sampling-stan",
+          "trialName": "mcmc-sampling-stan__aRXybch",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 1441995,
+          "cacheTokens": 134656,
+          "outputTokens": 16987,
+          "costUsd": null,
+          "durationMs": 1524002
+        },
+        {
+          "taskName": "terminal-bench/mcmc-sampling-stan",
+          "trialName": "mcmc-sampling-stan__ggVzdpx",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 383219,
+          "cacheTokens": 73088,
+          "outputTokens": 8978,
+          "costUsd": null,
+          "durationMs": 1210138
+        },
+        {
+          "taskName": "terminal-bench/mteb-leaderboard",
+          "trialName": "mteb-leaderboard__xordVEs",
+          "reward": null,
+          "infraError": true,
+          "inputTokens": 0,
+          "cacheTokens": 0,
+          "outputTokens": 0,
+          "costUsd": null,
+          "durationMs": 48722
+        },
+        {
+          "taskName": "terminal-bench/mteb-leaderboard",
+          "trialName": "mteb-leaderboard__yYXQDrN",
+          "reward": null,
+          "infraError": true,
+          "inputTokens": 0,
+          "cacheTokens": 0,
+          "outputTokens": 0,
+          "costUsd": null,
+          "durationMs": 178533
+        },
+        {
+          "taskName": "terminal-bench/mteb-leaderboard",
+          "trialName": "mteb-leaderboard__DH7xJkD",
+          "reward": null,
+          "infraError": true,
+          "inputTokens": 0,
+          "cacheTokens": 0,
+          "outputTokens": 0,
+          "costUsd": null,
+          "durationMs": 60567
+        },
+        {
+          "taskName": "terminal-bench/mteb-leaderboard",
+          "trialName": "mteb-leaderboard__RigKDpX",
+          "reward": null,
+          "infraError": true,
+          "inputTokens": 0,
+          "cacheTokens": 0,
+          "outputTokens": 0,
+          "costUsd": null,
+          "durationMs": 707471
+        },
+        {
+          "taskName": "terminal-bench/mteb-leaderboard",
+          "trialName": "mteb-leaderboard__Nf6u4ib",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 7831907,
+          "cacheTokens": 234240,
+          "outputTokens": 44687,
+          "costUsd": null,
+          "durationMs": 945016
+        },
+        {
+          "taskName": "terminal-bench/mteb-leaderboard",
+          "trialName": "mteb-leaderboard__xUUXVnH",
+          "reward": 0,
+          "infraError": false,
+          "inputTokens": 514259,
+          "cacheTokens": 70400,
+          "outputTokens": 11290,
+          "costUsd": null,
+          "durationMs": 257328
+        },
+        {
+          "taskName": "terminal-bench/mteb-retrieve",
+          "trialName": "mteb-retrieve__gozBfjc",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 140851,
+          "cacheTokens": 24320,
+          "outputTokens": 6787,
+          "costUsd": null,
+          "durationMs": 529247
+        },
+        {
+          "taskName": "terminal-bench/mteb-retrieve",
+          "trialName": "mteb-retrieve__YQk6UvT",
+          "reward": 0,
+          "infraError": false,
+          "inputTokens": 44224,
+          "cacheTokens": 27904,
+          "outputTokens": 2427,
+          "costUsd": null,
+          "durationMs": 565605
+        },
+        {
+          "taskName": "terminal-bench/multi-source-data-merger",
+          "trialName": "multi-source-data-merger__BA9dkMz",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 20520,
+          "cacheTokens": 13056,
+          "outputTokens": 2544,
+          "costUsd": null,
+          "durationMs": 79455
+        },
+        {
+          "taskName": "terminal-bench/multi-source-data-merger",
+          "trialName": "multi-source-data-merger__uR5ZZgy",
+          "reward": null,
+          "infraError": true,
+          "inputTokens": 0,
+          "cacheTokens": 0,
+          "outputTokens": 0,
+          "costUsd": null,
+          "durationMs": 29055
+        },
+        {
+          "taskName": "terminal-bench/multi-source-data-merger",
+          "trialName": "multi-source-data-merger__Sxzyefc",
+          "reward": 0,
+          "infraError": false,
+          "inputTokens": 46399,
+          "cacheTokens": 16512,
+          "outputTokens": 5373,
+          "costUsd": null,
+          "durationMs": 71135
+        },
+        {
+          "taskName": "terminal-bench/nginx-request-logging",
+          "trialName": "nginx-request-logging__7nwFCnQ",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 40806,
+          "cacheTokens": 24064,
+          "outputTokens": 1805,
+          "costUsd": null,
+          "durationMs": 68713
+        },
+        {
+          "taskName": "terminal-bench/nginx-request-logging",
+          "trialName": "nginx-request-logging__qtxy4qz",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 53822,
+          "cacheTokens": 23808,
+          "outputTokens": 3736,
+          "costUsd": null,
+          "durationMs": 79039
+        },
+        {
+          "taskName": "terminal-bench/protein-assembly",
+          "trialName": "protein-assembly__9BthpKM",
+          "reward": 0,
+          "infraError": false,
+          "inputTokens": 341005,
+          "cacheTokens": 46592,
+          "outputTokens": 18068,
+          "costUsd": null,
+          "durationMs": 258697
+        },
+        {
+          "taskName": "terminal-bench/protein-assembly",
+          "trialName": "protein-assembly__hG9gKAp",
+          "reward": 0,
+          "infraError": false,
+          "inputTokens": 1166923,
+          "cacheTokens": 96000,
+          "outputTokens": 34843,
+          "costUsd": null,
+          "durationMs": 641367
+        },
+        {
+          "taskName": "terminal-bench/pytorch-model-cli",
+          "trialName": "pytorch-model-cli__db4dzop",
+          "reward": 0,
+          "infraError": false,
+          "inputTokens": 348764,
+          "cacheTokens": 59904,
+          "outputTokens": 16054,
+          "costUsd": null,
+          "durationMs": 367860
+        },
+        {
+          "taskName": "terminal-bench/pytorch-model-cli",
+          "trialName": "pytorch-model-cli__hbkvHMK",
+          "reward": 0,
+          "infraError": false,
+          "inputTokens": 935881,
+          "cacheTokens": 77568,
+          "outputTokens": 31642,
+          "costUsd": null,
+          "durationMs": 453170
+        },
+        {
+          "taskName": "terminal-bench/query-optimize",
+          "trialName": "query-optimize__9vdizcu",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 300039,
+          "cacheTokens": 47360,
+          "outputTokens": 18040,
+          "costUsd": null,
+          "durationMs": 1201491
+        },
+        {
+          "taskName": "terminal-bench/query-optimize",
+          "trialName": "query-optimize__xBhhns2",
+          "reward": 0,
+          "infraError": false,
+          "inputTokens": 62732,
+          "cacheTokens": 21760,
+          "outputTokens": 4098,
+          "costUsd": null,
+          "durationMs": 1185606
+        },
+        {
+          "taskName": "terminal-bench/reshard-c4-data",
+          "trialName": "reshard-c4-data__KWhUfvm",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 233261,
+          "cacheTokens": 31488,
+          "outputTokens": 20684,
+          "costUsd": null,
+          "durationMs": 351493
+        },
+        {
+          "taskName": "terminal-bench/reshard-c4-data",
+          "trialName": "reshard-c4-data__wZZH4pV",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 289731,
+          "cacheTokens": 36352,
+          "outputTokens": 25059,
+          "costUsd": null,
+          "durationMs": 427597
+        },
+        {
+          "taskName": "terminal-bench/rstan-to-pystan",
+          "trialName": "rstan-to-pystan__dBZDLUY",
+          "reward": null,
+          "infraError": true,
+          "inputTokens": 0,
+          "cacheTokens": 0,
+          "outputTokens": 0,
+          "costUsd": null,
+          "durationMs": 173073
+        },
+        {
+          "taskName": "terminal-bench/rstan-to-pystan",
+          "trialName": "rstan-to-pystan__SMMRZSx",
+          "reward": null,
+          "infraError": true,
+          "inputTokens": 0,
+          "cacheTokens": 0,
+          "outputTokens": 0,
+          "costUsd": null,
+          "durationMs": 27407
+        },
+        {
+          "taskName": "terminal-bench/rstan-to-pystan",
+          "trialName": "rstan-to-pystan__HNGHm8B",
+          "reward": null,
+          "infraError": true,
+          "inputTokens": 0,
+          "cacheTokens": 0,
+          "outputTokens": 0,
+          "costUsd": null,
+          "durationMs": 1125554
+        },
+        {
+          "taskName": "terminal-bench/rstan-to-pystan",
+          "trialName": "rstan-to-pystan__TH8rAsP",
+          "reward": null,
+          "infraError": true,
+          "inputTokens": 0,
+          "cacheTokens": 0,
+          "outputTokens": 0,
+          "costUsd": null,
+          "durationMs": 312736
+        },
+        {
+          "taskName": "terminal-bench/rstan-to-pystan",
+          "trialName": "rstan-to-pystan__8Hqh3f2",
+          "reward": null,
+          "infraError": true,
+          "inputTokens": 0,
+          "cacheTokens": 0,
+          "outputTokens": 0,
+          "costUsd": null,
+          "durationMs": 488353
+        },
+        {
+          "taskName": "terminal-bench/rstan-to-pystan",
+          "trialName": "rstan-to-pystan__GvRDW56",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 764389,
+          "cacheTokens": 98304,
+          "outputTokens": 12415,
+          "costUsd": null,
+          "durationMs": 884854
+        },
+        {
+          "taskName": "terminal-bench/rstan-to-pystan",
+          "trialName": "rstan-to-pystan__fj6HEbT",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 3041301,
+          "cacheTokens": 180480,
+          "outputTokens": 38475,
+          "costUsd": null,
+          "durationMs": 1971338
+        }
+      ],
+      "validTrials": 40,
+      "passedTrials": 31,
+      "passRate": 0.775,
+      "infraFailures": 26,
+      "perTask": {
+        "terminal-bench/bn-fit-modify": {
+          "passed": 2,
+          "valid": 2
+        },
+        "terminal-bench/break-filter-js-from-html": {
+          "passed": 2,
+          "valid": 2
+        },
+        "terminal-bench/build-cython-ext": {
+          "passed": 2,
+          "valid": 2
+        },
+        "terminal-bench/caffe-cifar-10": {
+          "passed": 2,
+          "valid": 2
+        },
+        "terminal-bench/configure-git-webserver": {
+          "passed": 1,
+          "valid": 2
+        },
+        "terminal-bench/count-dataset-tokens": {
+          "passed": 2,
+          "valid": 2
+        },
+        "terminal-bench/distribution-search": {
+          "passed": 2,
+          "valid": 2
+        },
+        "terminal-bench/kv-store-grpc": {
+          "passed": 2,
+          "valid": 2
+        },
+        "terminal-bench/mailman": {
+          "passed": 2,
+          "valid": 2
+        },
+        "terminal-bench/make-mips-interpreter": {
+          "passed": 2,
+          "valid": 2
+        },
+        "terminal-bench/mcmc-sampling-stan": {
+          "passed": 2,
+          "valid": 2
+        },
+        "terminal-bench/mteb-leaderboard": {
+          "passed": 1,
+          "valid": 2
+        },
+        "terminal-bench/mteb-retrieve": {
+          "passed": 1,
+          "valid": 2
+        },
+        "terminal-bench/multi-source-data-merger": {
+          "passed": 1,
+          "valid": 2
+        },
+        "terminal-bench/nginx-request-logging": {
+          "passed": 2,
+          "valid": 2
+        },
+        "terminal-bench/protein-assembly": {
+          "passed": 0,
+          "valid": 2
+        },
+        "terminal-bench/pytorch-model-cli": {
+          "passed": 0,
+          "valid": 2
+        },
+        "terminal-bench/query-optimize": {
+          "passed": 1,
+          "valid": 2
+        },
+        "terminal-bench/reshard-c4-data": {
+          "passed": 2,
+          "valid": 2
+        },
+        "terminal-bench/rstan-to-pystan": {
+          "passed": 2,
+          "valid": 2
+        }
+      },
+      "totalInputTokens": 45123414,
+      "totalCacheTokens": 2778112,
+      "totalOutputTokens": 746528,
+      "totalCostUsd": null,
+      "durationP50Ms": 257328,
+      "durationP90Ms": 1201491
+    },
+    {
+      "label": "OpenCode (Harbor built-in)",
+      "jobDir": "jobs/terminal-bench-scorecard-v1/baseline",
+      "trials": [
+        {
+          "taskName": "terminal-bench/bn-fit-modify",
+          "trialName": "bn-fit-modify__6qoNdFi",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 74914,
+          "cacheTokens": 64256,
+          "outputTokens": 1293,
+          "costUsd": 0.0035410680000000005,
+          "durationMs": 234183
+        },
+        {
+          "taskName": "terminal-bench/bn-fit-modify",
+          "trialName": "bn-fit-modify__jpHd7kn",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 81031,
+          "cacheTokens": 65280,
+          "outputTokens": 1744,
+          "costUsd": 0.00469689,
+          "durationMs": 255099
+        },
+        {
+          "taskName": "terminal-bench/break-filter-js-from-html",
+          "trialName": "break-filter-js-from-html__axmYEEq",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 51827,
+          "cacheTokens": 37632,
+          "outputTokens": 871,
+          "costUsd": 0.004113546,
+          "durationMs": 184274
+        },
+        {
+          "taskName": "terminal-bench/break-filter-js-from-html",
+          "trialName": "break-filter-js-from-html__FaTXu4r",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 51262,
+          "cacheTokens": 48640,
+          "outputTokens": 625,
+          "costUsd": 0.0018280199999999999,
+          "durationMs": 192063
+        },
+        {
+          "taskName": "terminal-bench/build-cython-ext",
+          "trialName": "build-cython-ext__ccPCX9w",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 1754820,
+          "cacheTokens": 1674496,
+          "outputTokens": 7052,
+          "costUsd": 0.026294688000000004,
+          "durationMs": 470442
+        },
+        {
+          "taskName": "terminal-bench/build-cython-ext",
+          "trialName": "build-cython-ext__XudfmsT",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 1400751,
+          "cacheTokens": 1343744,
+          "outputTokens": 9995,
+          "costUsd": 0.021357282000000002,
+          "durationMs": 452221
+        },
+        {
+          "taskName": "terminal-bench/caffe-cifar-10",
+          "trialName": "caffe-cifar-10__9PmUqrv",
+          "reward": 0,
+          "infraError": false,
+          "inputTokens": 662025,
+          "cacheTokens": 596992,
+          "outputTokens": 3834,
+          "costUsd": 0.017153526,
+          "durationMs": 2627013
+        },
+        {
+          "taskName": "terminal-bench/caffe-cifar-10",
+          "trialName": "caffe-cifar-10__B7V3AWx",
+          "reward": 0,
+          "infraError": false,
+          "inputTokens": 163292,
+          "cacheTokens": 146176,
+          "outputTokens": 2536,
+          "costUsd": 0.005703527999999999,
+          "durationMs": 2156545
+        },
+        {
+          "taskName": "terminal-bench/configure-git-webserver",
+          "trialName": "configure-git-webserver__cEbyxzR",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 444467,
+          "cacheTokens": 418560,
+          "outputTokens": 3950,
+          "costUsd": 0.013022129999999998,
+          "durationMs": 348057
+        },
+        {
+          "taskName": "terminal-bench/configure-git-webserver",
+          "trialName": "configure-git-webserver__ovYTmfL",
+          "reward": 0,
+          "infraError": false,
+          "inputTokens": 120914,
+          "cacheTokens": 112128,
+          "outputTokens": 1291,
+          "costUsd": 0.0033822839999999997,
+          "durationMs": 293122
+        },
+        {
+          "taskName": "terminal-bench/count-dataset-tokens",
+          "trialName": "count-dataset-tokens__99GuQg6",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 493800,
+          "cacheTokens": 467712,
+          "outputTokens": 4958,
+          "costUsd": 0.012591936,
+          "durationMs": 394580
+        },
+        {
+          "taskName": "terminal-bench/count-dataset-tokens",
+          "trialName": "count-dataset-tokens__EwQBKCv",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 208601,
+          "cacheTokens": 188416,
+          "outputTokens": 3364,
+          "costUsd": 0.007207398,
+          "durationMs": 532497
+        },
+        {
+          "taskName": "terminal-bench/distribution-search",
+          "trialName": "distribution-search__5STbCJy",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 132336,
+          "cacheTokens": 122624,
+          "outputTokens": 2453,
+          "costUsd": 0.005915472000000001,
+          "durationMs": 252087
+        },
+        {
+          "taskName": "terminal-bench/distribution-search",
+          "trialName": "distribution-search__Nt6c5u7",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 66882,
+          "cacheTokens": 62208,
+          "outputTokens": 1712,
+          "costUsd": 0.0039315240000000005,
+          "durationMs": 205413
+        },
+        {
+          "taskName": "terminal-bench/kv-store-grpc",
+          "trialName": "kv-store-grpc__F6gP8HJ",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 105786,
+          "cacheTokens": 101120,
+          "outputTokens": 1462,
+          "costUsd": 0.00234126,
+          "durationMs": 335961
+        },
+        {
+          "taskName": "terminal-bench/kv-store-grpc",
+          "trialName": "kv-store-grpc__wQt8v2W",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 124722,
+          "cacheTokens": 112896,
+          "outputTokens": 1644,
+          "costUsd": 0.0035225879999999997,
+          "durationMs": 349759
+        },
+        {
+          "taskName": "terminal-bench/mailman",
+          "trialName": "mailman__3WbSga3",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 1146385,
+          "cacheTokens": 1082624,
+          "outputTokens": 5088,
+          "costUsd": 0.019170822000000004,
+          "durationMs": 473519
+        },
+        {
+          "taskName": "terminal-bench/mailman",
+          "trialName": "mailman__8rdY8XH",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 1270093,
+          "cacheTokens": 1213952,
+          "outputTokens": 5474,
+          "costUsd": 0.018455405999999997,
+          "durationMs": 505198
+        },
+        {
+          "taskName": "terminal-bench/make-mips-interpreter",
+          "trialName": "make-mips-interpreter__4JtMoL4",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 4090595,
+          "cacheTokens": 3979776,
+          "outputTokens": 15766,
+          "costUsd": 0.06223117799999998,
+          "durationMs": 675806
+        },
+        {
+          "taskName": "terminal-bench/make-mips-interpreter",
+          "trialName": "make-mips-interpreter__t2a6FWY",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 2101346,
+          "cacheTokens": 2012928,
+          "outputTokens": 16833,
+          "costUsd": 0.049592484,
+          "durationMs": 525688
+        },
+        {
+          "taskName": "terminal-bench/mcmc-sampling-stan",
+          "trialName": "mcmc-sampling-stan__BTgzxz3",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 380746,
+          "cacheTokens": 354816,
+          "outputTokens": 3156,
+          "costUsd": 0.008298347999999999,
+          "durationMs": 1074010
+        },
+        {
+          "taskName": "terminal-bench/mcmc-sampling-stan",
+          "trialName": "mcmc-sampling-stan__HpSMrmm",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 501833,
+          "cacheTokens": 473088,
+          "outputTokens": 4372,
+          "costUsd": 0.012197814000000001,
+          "durationMs": 1129435
+        },
+        {
+          "taskName": "terminal-bench/mteb-leaderboard",
+          "trialName": "mteb-leaderboard__DqdFtMx",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 45272,
+          "cacheTokens": 33792,
+          "outputTokens": 162,
+          "costUsd": 0.001988376,
+          "durationMs": 93635
+        },
+        {
+          "taskName": "terminal-bench/mteb-leaderboard",
+          "trialName": "mteb-leaderboard__gScoVmy",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 138899,
+          "cacheTokens": 114432,
+          "outputTokens": 451,
+          "costUsd": 0.004757946000000001,
+          "durationMs": 192423
+        },
+        {
+          "taskName": "terminal-bench/mteb-retrieve",
+          "trialName": "mteb-retrieve__cLJsRqd",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 271707,
+          "cacheTokens": 254720,
+          "outputTokens": 2477,
+          "costUsd": 0.00824661,
+          "durationMs": 742017
+        },
+        {
+          "taskName": "terminal-bench/mteb-retrieve",
+          "trialName": "mteb-retrieve__VWeTJp3",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 132482,
+          "cacheTokens": 119040,
+          "outputTokens": 1911,
+          "costUsd": 0.00537222,
+          "durationMs": 658435
+        },
+        {
+          "taskName": "terminal-bench/multi-source-data-merger",
+          "trialName": "multi-source-data-merger__JS5Ufvw",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 36814,
+          "cacheTokens": 34048,
+          "outputTokens": 1188,
+          "costUsd": 0.001412244,
+          "durationMs": 193429
+        },
+        {
+          "taskName": "terminal-bench/multi-source-data-merger",
+          "trialName": "multi-source-data-merger__rNJ62PB",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 48191,
+          "cacheTokens": 44544,
+          "outputTokens": 1181,
+          "costUsd": 0.001937682,
+          "durationMs": 201049
+        },
+        {
+          "taskName": "terminal-bench/nginx-request-logging",
+          "trialName": "nginx-request-logging__9q4nD3e",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 58037,
+          "cacheTokens": 47872,
+          "outputTokens": 1043,
+          "costUsd": 0.0025167659999999997,
+          "durationMs": 185908
+        },
+        {
+          "taskName": "terminal-bench/nginx-request-logging",
+          "trialName": "nginx-request-logging__k4qrPdc",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 96839,
+          "cacheTokens": 83712,
+          "outputTokens": 1333,
+          "costUsd": 0.0035119860000000004,
+          "durationMs": 194088
+        },
+        {
+          "taskName": "terminal-bench/protein-assembly",
+          "trialName": "protein-assembly__M8sLCSy",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 461596,
+          "cacheTokens": 427520,
+          "outputTokens": 8106,
+          "costUsd": 0.02357496,
+          "durationMs": 420238
+        },
+        {
+          "taskName": "terminal-bench/protein-assembly",
+          "trialName": "protein-assembly__NhwcwVq",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 467421,
+          "cacheTokens": 431744,
+          "outputTokens": 5468,
+          "costUsd": 0.021193182,
+          "durationMs": 506229
+        },
+        {
+          "taskName": "terminal-bench/pytorch-model-cli",
+          "trialName": "pytorch-model-cli__epNPxaa",
+          "reward": 0,
+          "infraError": false,
+          "inputTokens": 266618,
+          "cacheTokens": 240640,
+          "outputTokens": 4941,
+          "costUsd": 0.01142022,
+          "durationMs": 414278
+        },
+        {
+          "taskName": "terminal-bench/pytorch-model-cli",
+          "trialName": "pytorch-model-cli__jH42qtj",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 195619,
+          "cacheTokens": 175872,
+          "outputTokens": 4034,
+          "costUsd": 0.006786666,
+          "durationMs": 376772
+        },
+        {
+          "taskName": "terminal-bench/query-optimize",
+          "trialName": "query-optimize__7ZgbnDP",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 114166,
+          "cacheTokens": 99584,
+          "outputTokens": 1671,
+          "costUsd": 0.005352852,
+          "durationMs": 1966739
+        },
+        {
+          "taskName": "terminal-bench/query-optimize",
+          "trialName": "query-optimize__qVsVFAY",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 63399,
+          "cacheTokens": 51968,
+          "outputTokens": 1192,
+          "costUsd": 0.0035175540000000004,
+          "durationMs": 1045853
+        },
+        {
+          "taskName": "terminal-bench/reshard-c4-data",
+          "trialName": "reshard-c4-data__avWErEn",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 219933,
+          "cacheTokens": 207104,
+          "outputTokens": 4685,
+          "costUsd": 0.012536862,
+          "durationMs": 351064
+        },
+        {
+          "taskName": "terminal-bench/reshard-c4-data",
+          "trialName": "reshard-c4-data__WQYaMij",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 250334,
+          "cacheTokens": 218624,
+          "outputTokens": 4734,
+          "costUsd": 0.016503971999999995,
+          "durationMs": 357857
+        },
+        {
+          "taskName": "terminal-bench/rstan-to-pystan",
+          "trialName": "rstan-to-pystan__ti7X8oK",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 727144,
+          "cacheTokens": 686848,
+          "outputTokens": 4706,
+          "costUsd": 0.013487543999999999,
+          "durationMs": 898888
+        },
+        {
+          "taskName": "terminal-bench/rstan-to-pystan",
+          "trialName": "rstan-to-pystan__TzGH7dZ",
+          "reward": 1,
+          "infraError": false,
+          "inputTokens": 274858,
+          "cacheTokens": 249088,
+          "outputTokens": 3542,
+          "costUsd": 0.008469564,
+          "durationMs": 1432872
+        }
+      ],
+      "validTrials": 40,
+      "passedTrials": 36,
+      "passRate": 0.9,
+      "infraFailures": 0,
+      "perTask": {
+        "terminal-bench/bn-fit-modify": {
+          "passed": 2,
+          "valid": 2
+        },
+        "terminal-bench/break-filter-js-from-html": {
+          "passed": 2,
+          "valid": 2
+        },
+        "terminal-bench/build-cython-ext": {
+          "passed": 2,
+          "valid": 2
+        },
+        "terminal-bench/caffe-cifar-10": {
+          "passed": 0,
+          "valid": 2
+        },
+        "terminal-bench/configure-git-webserver": {
+          "passed": 1,
+          "valid": 2
+        },
+        "terminal-bench/count-dataset-tokens": {
+          "passed": 2,
+          "valid": 2
+        },
+        "terminal-bench/distribution-search": {
+          "passed": 2,
+          "valid": 2
+        },
+        "terminal-bench/kv-store-grpc": {
+          "passed": 2,
+          "valid": 2
+        },
+        "terminal-bench/mailman": {
+          "passed": 2,
+          "valid": 2
+        },
+        "terminal-bench/make-mips-interpreter": {
+          "passed": 2,
+          "valid": 2
+        },
+        "terminal-bench/mcmc-sampling-stan": {
+          "passed": 2,
+          "valid": 2
+        },
+        "terminal-bench/mteb-leaderboard": {
+          "passed": 2,
+          "valid": 2
+        },
+        "terminal-bench/mteb-retrieve": {
+          "passed": 2,
+          "valid": 2
+        },
+        "terminal-bench/multi-source-data-merger": {
+          "passed": 2,
+          "valid": 2
+        },
+        "terminal-bench/nginx-request-logging": {
+          "passed": 2,
+          "valid": 2
+        },
+        "terminal-bench/protein-assembly": {
+          "passed": 2,
+          "valid": 2
+        },
+        "terminal-bench/pytorch-model-cli": {
+          "passed": 1,
+          "valid": 2
+        },
+        "terminal-bench/query-optimize": {
+          "passed": 2,
+          "valid": 2
+        },
+        "terminal-bench/reshard-c4-data": {
+          "passed": 2,
+          "valid": 2
+        },
+        "terminal-bench/rstan-to-pystan": {
+          "passed": 2,
+          "valid": 2
+        }
+      },
+      "totalInputTokens": 19297757,
+      "totalCacheTokens": 18201216,
+      "totalOutputTokens": 152298,
+      "totalCostUsd": 0.4591363979999999,
+      "durationP50Ms": 394580,
+      "durationP90Ms": 1129435
+    }
+  ]
+}
