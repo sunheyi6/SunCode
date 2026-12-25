@@ -6,7 +6,7 @@
  * `task_name` and is skipped.
  */
 
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 export interface TrialRecord {
@@ -178,4 +178,87 @@ export function summarizeJob(label: string, jobDir: string): JobSummary {
     durationP50Ms: nearestRank(durations, 0.5),
     durationP90Ms: nearestRank(durations, 0.9),
   };
+}
+
+function formatPassRate(rate: number | null): string {
+  return rate === null ? 'n/a' : `${(rate * 100).toFixed(1)}%`;
+}
+
+function formatDuration(ms: number | null): string {
+  return ms === null ? 'n/a' : `${(ms / 1000).toFixed(1)}s`;
+}
+
+function formatCost(cost: number | null): string {
+  return cost === null ? 'n/a' : cost.toFixed(4);
+}
+
+export function renderScorecardMarkdown(summaries: JobSummary[]): string {
+  const lines: string[] = ['# SunCode Terminal-Bench Scorecard', ''];
+  lines.push(
+    '| Arm | Valid trials | Passed | Pass rate | Infra failures | Input tokens | Cache tokens | Output tokens | Cost (USD) | p50 duration | p90 duration |',
+  );
+  lines.push('| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |');
+  for (const summary of summaries) {
+    lines.push(
+      `| ${summary.label} | ${summary.validTrials} | ${summary.passedTrials} | ${formatPassRate(summary.passRate)} | ${summary.infraFailures} | ${summary.totalInputTokens} | ${summary.totalCacheTokens} | ${summary.totalOutputTokens} | ${formatCost(summary.totalCostUsd)} | ${formatDuration(summary.durationP50Ms)} | ${formatDuration(summary.durationP90Ms)} |`,
+    );
+  }
+  for (const summary of summaries) {
+    lines.push('', `## ${summary.label}`, '', '| Task | Passed/Valid |', '| --- | ---: |');
+    for (const task of Object.keys(summary.perTask).sort()) {
+      const bucket = summary.perTask[task];
+      lines.push(`| ${task} | ${bucket ? `${bucket.passed}/${bucket.valid}` : '0/0'} |`);
+    }
+  }
+  return `${lines.join('\n')}\n`;
+}
+
+interface CliOptions {
+  jobs: Array<{ label: string; dir: string }>;
+  outJson: string;
+  outMd: string;
+}
+
+function parseCliArgs(argv: string[]): CliOptions {
+  const jobs: Array<{ label: string; dir: string }> = [];
+  let outJson: string | undefined;
+  let outMd: string | undefined;
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === '--job') {
+      const value = argv[++i];
+      const sep = value?.indexOf('=') ?? -1;
+      if (!value || sep <= 0 || sep === value.length - 1) {
+        throw new Error(`Invalid --job (expected label=dir): ${value ?? '(missing)'}`);
+      }
+      jobs.push({ label: value.slice(0, sep), dir: value.slice(sep + 1) });
+    } else if (arg === '--out-json') {
+      outJson = argv[++i];
+    } else if (arg === '--out-md') {
+      outMd = argv[++i];
+    } else {
+      throw new Error(`Unknown argument: ${arg ?? '(end)'}`);
+    }
+  }
+  if (jobs.length === 0 || !outJson || !outMd) {
+    throw new Error('Required: --job <label>=<jobDir> [--job ...] --out-json <file> --out-md <file>');
+  }
+  return { jobs, outJson, outMd };
+}
+
+function runCli(): void {
+  const options = parseCliArgs(process.argv.slice(2));
+  const summaries = options.jobs.map(({ label, dir }) => summarizeJob(label, dir));
+  const payload = {
+    schemaVersion: 'suncode.terminal_bench_scorecard.v1',
+    generatedAt: new Date().toISOString(),
+    jobs: summaries,
+  };
+  writeFileSync(options.outJson, `${JSON.stringify(payload, null, 2)}\n`, 'utf8');
+  writeFileSync(options.outMd, renderScorecardMarkdown(summaries), 'utf8');
+  console.log(`Wrote ${options.outJson} and ${options.outMd}`);
+}
+
+if (import.meta.main) {
+  runCli();
 }

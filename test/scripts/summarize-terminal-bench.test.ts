@@ -1,8 +1,9 @@
-import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { collectTrials, summarizeJob } from '../../scripts/summarize-terminal-bench';
+import { collectTrials, renderScorecardMarkdown, summarizeJob } from '../../scripts/summarize-terminal-bench';
 
 const tempDirs: string[] = [];
 
@@ -124,5 +125,49 @@ describe('summarizeJob', () => {
       { dir: 't2', body: trialBody({ taskName: 't2', reward: 0, cost: 0.08 }) },
     ]);
     expect(summarizeJob('paid', paidDir).totalCostUsd).toBeCloseTo(0.2);
+  });
+});
+
+describe('renderScorecardMarkdown', () => {
+  it('renders summary and per-task tables with n/a for unreported values', () => {
+    const dir = makeJob([
+      { dir: 't1', body: trialBody({ taskName: 't1', reward: 1, input: 100, output: 12, cost: 0 }) },
+      { dir: 't2', body: trialBody({ taskName: 't2', reward: 0, input: 200, output: 8, cost: 0 }) },
+      { dir: 't3', body: trialBody({ taskName: 't3', omitVerifier: true, exception: { exception_type: 'RuntimeError' } }) },
+    ]);
+    const md = renderScorecardMarkdown([summarizeJob('suncode', dir)]);
+    expect(md).toContain('# SunCode Terminal-Bench Scorecard');
+    expect(md).toContain('| suncode | 2 | 1 | 50.0% | 1 | 300 |');
+    expect(md).toContain('| Task | Passed/Valid |');
+    expect(md).toContain('| t3 | 0/0 |');
+    const summaryRow = md.split('\n').find((line) => line.startsWith('| suncode |'));
+    expect(summaryRow).toContain('n/a');
+    expect(summaryRow).not.toContain('| 0.0000 |');
+  });
+});
+
+describe('summarize CLI', () => {
+  it('writes scorecard JSON and Markdown from --job arguments', async () => {
+    const dir = makeJob([{ dir: 't1', body: trialBody({ taskName: 't1', reward: 1, input: 100 }) }]);
+    const outDir = mkdtempSync(join(tmpdir(), 'suncode-eval-out-'));
+    tempDirs.push(outDir);
+    const jsonPath = join(outDir, 'scorecard.json');
+    const mdPath = join(outDir, 'scorecard.md');
+    const result = spawnSync('bun', [
+      'run',
+      'scripts/summarize-terminal-bench.ts',
+      '--job',
+      `SunCode=${dir}`,
+      '--out-json',
+      jsonPath,
+      '--out-md',
+      mdPath,
+    ]);
+    expect(result.status).toBe(0);
+    const json = JSON.parse(readFileSync(jsonPath, 'utf8'));
+    expect(json.schemaVersion).toBe('suncode.terminal_bench_scorecard.v1');
+    expect(json.jobs[0].label).toBe('SunCode');
+    expect(json.jobs[0].passedTrials).toBe(1);
+    expect(readFileSync(mdPath, 'utf8')).toContain('| SunCode | 1 | 1 | 100.0% |');
   });
 });
