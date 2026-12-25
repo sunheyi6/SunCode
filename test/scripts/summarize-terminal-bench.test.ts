@@ -109,6 +109,22 @@ describe('summarizeJob', () => {
     expect(s.infraFailures).toBe(1);
     expect(s.perTask.t1).toEqual({ passed: 1, valid: 1 });
     expect(s.perTask.t2).toEqual({ passed: 0, valid: 1 });
+
+    // A graded trial with an agent-side exception but a real reward is not infra.
+    const dir2 = makeJob([
+      {
+        dir: 't1',
+        body: trialBody({
+          taskName: 't1',
+          reward: 1,
+          exception: { exception_type: 'NonZeroAgentExitCodeError' },
+        }),
+      },
+    ]);
+    const s2 = summarizeJob('baseline', dir2);
+    expect(s2.infraFailures).toBe(0);
+    expect(s2.validTrials).toBe(1);
+    expect(s2.passedTrials).toBe(1);
     expect(s.perTask.t3).toEqual({ passed: 0, valid: 0 });
     expect(s.totalInputTokens).toBe(300);
     expect(s.totalCostUsd).toBeNull();

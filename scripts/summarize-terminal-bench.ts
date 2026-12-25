@@ -81,7 +81,11 @@ function parseTrial(file: string): TrialRecord | null {
 
   const verifier = raw.verifier_result as { rewards?: { reward?: unknown } } | null | undefined;
   const reward = asNumber(verifier?.rewards?.reward) ?? null;
-  const infraError = raw.exception_info != null || reward === null;
+  // A trial counts as an infra failure only when the verifier produced no
+  // reward (reward is null). Some agents (e.g. Harbor's built-in opencode)
+  // exit non-zero or time out while the verifier still grades the attempt
+  // (reward 0 or 1); those are real graded outcomes, not infra failures.
+  const infraError = reward === null;
 
   const agent = raw.agent_result as
     | { n_input_tokens?: unknown; n_cache_tokens?: unknown; n_output_tokens?: unknown; cost_usd?: unknown }
