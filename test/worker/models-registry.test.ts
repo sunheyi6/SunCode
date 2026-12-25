@@ -286,6 +286,23 @@ describe('shared online model catalog', () => {
     expect(fetcher).toHaveBeenCalledTimes(calls);
   });
 
+  it('bundles the evals model as a fallback when the remote directory is unreachable', async () => {
+    const offline = vi.fn().mockRejectedValue(new Error('socket connection was closed'));
+    const catalog = createModelCatalog(offline as typeof fetch);
+    const model = await catalog.getModel('opencode-go', 'deepseek-v4.1-flash');
+    expect(model).toMatchObject({
+      id: 'deepseek-v4.1-flash',
+      name: 'DeepSeek V4.1 Flash 1214',
+      provider: 'opencode-go',
+      api: 'openai-completions',
+      baseUrl: 'https://opencode.ai/zen/go/v1',
+      contextWindow: 1000000,
+      maxTokens: 384000,
+      compat: { thinkingFormat: 'deepseek', requiresReasoningContentOnAssistantMessages: true },
+    });
+    expect(await catalog.getModel('opencode-go', 'no-such-model')).toBeUndefined();
+  });
+
   it('shares persisted metadata with another process and survives an offline restart', async () => {
     const dir = await mkdtemp(join(tmpdir(), 'suncode-catalog-'));
     try {

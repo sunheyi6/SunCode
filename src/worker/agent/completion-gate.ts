@@ -48,9 +48,31 @@ const VERIFICATION_COMMAND_PATTERNS: readonly RegExp[] = [
   /\bprettier\s+--check\b/i,
   /\bdotnet\s+test\b/i,
   /\bphpunit\b/i,
+  /\bpython[0-9.]*\s+-m\s+(?:pytest|unittest)\b/i,
+  /\bpython[0-9.]*\s+[^\s]*test[^\s]*\.py\b/i,
+  /\bnode\s+--test\b/i,
+  /\b(?:bash|sh)\s+[^\s]*test[^\s]*\.sh\b/i,
 ];
 
 const WRITE_TOOL_NAMES = new Set(['edit', 'write']);
+
+/**
+ * Shell commands that write/modify files (heredoc writes, redirects, common file
+ * utilities). Agents in headless tasks often create artifacts only through bash,
+ * so these also count as material changes for the completion gate.
+ */
+const BASH_MUTATION_PATTERNS: readonly RegExp[] = [
+  /<<-?\s*['"]?[A-Za-z_][A-Za-z0-9_]*['"]?/, // heredoc: cat > f <<'EOF'
+  /(?:^|[^<>&|])>{1,2}\s*(?!\/dev\/null\b|&?-?\d)(?=\S)/, // output redirect (not fd/stderr)
+  /\b(?:tee|sed\s+-i(?:\.[^\s]+)?|cp|mv|rm|rmdir|mkdir|touch|chmod|chown|ln|truncate|dd)\b/,
+];
+
+/** Heuristic: does this shell command modify the workspace/filesystem? */
+export function isBashMutationCommand(command: string): boolean {
+  const trimmed = command.trim();
+  if (!trimmed) return false;
+  return BASH_MUTATION_PATTERNS.some((pattern) => pattern.test(trimmed));
+}
 
 export interface CompletionGateState {
   materialChangeMade: boolean;
@@ -126,7 +148,16 @@ export function updateCompletionGateFromTools(
     if (result.name !== 'bash') continue;
 
     const command = extractBashCommand(result);
-    if (!command || !isVerificationCommand(command)) continue;
+    if (!command) continue;
+    if (isBashMutationCommand(command)) {
+      next = {
+        ...next,
+        materialChangeMade: true,
+        lastMaterialChangeTurn: turnNumber,
+        hasPassingVerificationAfterChange: false,
+      };
+    }
+    if (!isVerificationCommand(command)) continue;
 
     const exitCode = extractBashExitCode(result);
     next = {
@@ -179,7 +210,16 @@ export function updateCompletionGateFromEvidence(
     if (summary.tool !== 'bash') continue;
     const bash = summary as Extract<TurnEvidenceToolSummary, { tool: 'bash' }>;
     const command = bash.command;
-    if (!command || !isVerificationCommand(command)) continue;
+    if (!command) continue;
+    if (isBashMutationCommand(command)) {
+      next = {
+        ...next,
+        materialChangeMade: true,
+        lastMaterialChangeTurn: turnNumber,
+        hasPassingVerificationAfterChange: false,
+      };
+    }
+    if (!isVerificationCommand(command)) continue;
 
     const exitCode = bash.exitCode ?? null;
     next = {
@@ -280,7 +320,7 @@ export function renderCompletionGateRepairPrompt(
     `本 run 已修改代码，但结束前缺少「改完后」的公开验证证据（有界返工 ${attempt}/${state.maxRepairAttempts}）。`,
     lastCmd,
     '',
-    '请在当前工作区实际执行至少一条验证命令（例如 `bun run typecheck`、`bun run lint`、`bun run test`，或项目约定的等价检查），根据失败输出修复问题。',
+    '请对照原始任务要求逐条核对产物（文件是否存在、内容/格式/行为是否正确），必要时执行针对性检查（例如 `bun run typecheck`、`bun run lint`、`bun run test`，自定义测试脚本，或直接检查生成的文件），根据实际输出修复问题。',
     '验证通过后再给出最终总结；不要只声称「已检查」而不运行命令。',
     '若环境无法运行检查，请明确说明阻塞原因（缺依赖、非项目根目录等），不要空口完成。',
   ].join('\n');

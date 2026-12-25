@@ -25,6 +25,82 @@ type RemoteCatalog = Record<string, RemoteProvider>;
 
 const TTL = 60 * 60 * 1000;
 const RETRY_DELAY = 30_000;
+const CATALOG_FETCH_TIMEOUT_MS = 10_000;
+const CATALOG_FETCH_ATTEMPTS = 2;
+const CATALOG_FETCH_RETRY_DELAY_MS = 500;
+
+function delay(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+/** Retry transient directory fetch failures (connection reset/timeout/5xx) once. */
+async function fetchCatalogWithRetry(
+  fetcher: typeof fetch,
+  url: string,
+  init: Omit<RequestInit, 'signal'>,
+): Promise<Response> {
+  let lastError: unknown;
+  for (let attempt = 1; attempt <= CATALOG_FETCH_ATTEMPTS; attempt++) {
+    try {
+      const response = await fetcher(url, {
+        ...init,
+        signal: AbortSignal.timeout(CATALOG_FETCH_TIMEOUT_MS),
+      });
+      const retryableStatus = response.status === 429 || response.status >= 500;
+      if (response.ok || !retryableStatus || attempt === CATALOG_FETCH_ATTEMPTS) return response;
+      lastError = new Error(`HTTP ${response.status}`);
+    } catch (error) {
+      lastError = error;
+    }
+    if (attempt < CATALOG_FETCH_ATTEMPTS) await delay(CATALOG_FETCH_RETRY_DELAY_MS * attempt);
+  }
+  throw lastError instanceof Error ? lastError : new Error('Provider catalog fetch failed');
+}
+
+const OPENCODE_FALLBACK_MODELS: Record<
+  string,
+  {
+    readonly modelId: string;
+    readonly name: string;
+    readonly contextWindow: number;
+    readonly maxTokens: number;
+    readonly cost: { input: number; output: number; cacheRead: number; cacheWrite: number };
+  }
+> = {
+  'opencode-go/deepseek-v4.1-flash': {
+    modelId: 'deepseek-v4.1-flash',
+    name: 'DeepSeek V4.1 Flash 1214',
+    contextWindow: 1_000_000,
+    maxTokens: 384_000,
+    cost: { input: 0.15, output: 0.6, cacheRead: 0.003, cacheWrite: 0 },
+  },
+};
+
+/**
+ * Bundled fallback for models that only exist in the remote directory
+ * (models.dev). Prevents transient directory-fetch failures inside containers
+ * from turning into "Model not available".
+ */
+function fallbackCatalogModel(provider: string, id: string): CatalogModel | undefined {
+  const spec = OPENCODE_FALLBACK_MODELS[`${provider}/${id}`];
+  if (!spec) return undefined;
+  const builtin = getModels(provider as Parameters<typeof getModels>[0]) as CatalogModel[];
+  const template =
+    builtin.find((model) => model.id === 'deepseek-v4-pro') ??
+    builtin.find((model) => model.id === 'deepseek-v4-flash') ??
+    builtin[0];
+  if (!template) return undefined;
+  return {
+    ...template,
+    id: spec.modelId,
+    name: spec.name,
+    reasoning: true,
+    input: ['text', 'image'],
+    contextWindow: spec.contextWindow,
+    maxTokens: spec.maxTokens,
+    cost: spec.cost,
+  };
+}
 const PACKAGE_APIS: Record<string, Api> = {
   '@ai-sdk/openai-compatible': 'openai-completions',
   '@ai-sdk/openai': 'openai-responses',
@@ -169,9 +245,11 @@ export function createModelCatalog(fetcher: typeof fetch = fetch, cacheFile?: ()
         const prefix = provider === 'anthropic' || provider === 'mistral' ? '/v1' : '';
         const url = new URL(`${baseUrl.replace(/\/$/, '')}${prefix}/models`);
         const ids = new Set<string>();
-        const signal = AbortSignal.timeout(8000);
         for (let page = 0; page < 50; page++) {
-          const response = await fetcher(url.toString(), { headers, signal, redirect: 'error' });
+          const response = await fetchCatalogWithRetry(fetcher, url.toString(), {
+            headers,
+            redirect: 'error',
+          });
           if (!response.ok) throw new Error(`HTTP ${response.status}`);
           const body = (await response.json()) as {
             data?: Array<{ id?: unknown }>;
@@ -233,9 +311,7 @@ export function createModelCatalog(fetcher: typeof fetch = fetch, cacheFile?: ()
       }
       if (!force && Date.now() < expiresAt) return;
       try {
-        const response = await fetcher('https://models.dev/api.json', {
-          signal: AbortSignal.timeout(8000),
-        });
+        const response = await fetchCatalogWithRetry(fetcher, 'https://models.dev/api.json', {});
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const data: unknown = await response.json();
         if (!data || typeof data !== 'object' || Array.isArray(data)) {
@@ -278,7 +354,9 @@ export function createModelCatalog(fetcher: typeof fetch = fetch, cacheFile?: ()
       const found = (await models(provider)).find((model) => model.id === id);
       if (found) return found;
       // A different process may have refreshed the menu since our provider cache was populated.
-      return (await models(provider, true)).find((model) => model.id === id);
+      const refreshed = (await models(provider, true)).find((model) => model.id === id);
+      if (refreshed) return refreshed;
+      return fallbackCatalogModel(provider, id);
     },
   };
 }

@@ -7,6 +7,10 @@ import type {
 } from '@earendil-works/pi-ai';
 import { MAX_TURNS } from '@shared/constants';
 import { sanitizeStructuredMessageLeak } from '@shared/finalization';
+import {
+  hasMalformedToolCallMarkup,
+  stripMalformedToolCallMarkup,
+} from '@shared/malformed-tool-calls';
 import { getProviderHeaders } from '@shared/provider-headers';
 import type {
   AppSettings,
@@ -52,6 +56,13 @@ import {
   selectSemanticCompactCandidate,
 } from './semantic-compact';
 import { handleStream } from './stream-handler';
+import {
+  getStreamRetryDelayMs,
+  isAbortLikeError,
+  isRetryableModelStreamError,
+  STREAM_MAX_RETRIES,
+  waitForStreamRetry,
+} from './stream-retry';
 import { StreamingToolExecutor } from './streaming-executor';
 import { buildSystemPrompt } from './system-prompt';
 import { isSimpleTask } from './task-policy';
@@ -234,6 +245,10 @@ export async function runAgentLoop(input: AgentLoopInput): Promise<AgentLoopResu
   let loopTurnLimit = configuredLoopTurnLimit;
   let shadowCoveredThrough: Message | undefined;
   let turnCount = initialTurnCount;
+  const MAX_MALFORMED_TOOL_REPAIRS = 2;
+  const MAX_EMPTY_TURN_REPAIRS = 1;
+  let malformedToolRepairCount = 0;
+  let emptyTurnRepairCount = 0;
   const tokenUsage = { input: 0, output: 0, total: 0 };
   const turnEvidencePath = resolveTurnEvidencePath({ workingDir, sessionId, runId });
   const turnEvidence = new TurnEvidenceBuffer({
@@ -360,83 +375,117 @@ export async function runAgentLoop(input: AgentLoopInput): Promise<AgentLoopResu
         };
       });
 
-      // Call the LLM with real token-by-token streaming + prompt caching
+      // Call the LLM with real token-by-token streaming + prompt caching.
+      // Transient transport failures (dropped streaming connection, 429/5xx) are
+      // retried on the same context instead of aborting the whole run.
       const requestStartTime = Date.now();
-      const requestAttempt = 1;
-      let providerResponseTelemetry: ProviderResponseTelemetry | undefined;
+      let streamResult: Awaited<ReturnType<typeof handleStream>> | undefined;
+      let streamingExecutor: StreamingToolExecutor | undefined;
+      const maxStreamAttempts = STREAM_MAX_RETRIES + 1;
 
-      onRunEvent({
-        type: 'model_request_started',
-        runId,
-        turnNumber: turnCount,
-        attempt: requestAttempt,
-        provider: settings.activeProvider,
-        model: settings.activeModel,
-        requestKind: 'main',
-        timestamp: '',
-      });
+      for (let requestAttempt = 1; requestAttempt <= maxStreamAttempts; requestAttempt++) {
+        let providerResponseTelemetry: ProviderResponseTelemetry | undefined;
 
-      // ===== Streaming Tool Pre-Executor =====
-      // Create executor that can start read-only tools during LLM streaming
-      const streamingExecutor = new StreamingToolExecutor(effectiveTools, {
-        runId,
-        onToolStart,
-        onToolEnd,
-        onToolProgress: (toolCallId, output) => onToolProgress(toolCallId, output),
-        onRunEvent: (event) => onRunEvent(event),
-      });
+        if (requestAttempt > 1) {
+          onStream({ type: 'message_start' });
+        }
 
-      const stream = streamSimpleFn(model, piContext, {
-        reasoning: settings.thinkingLevel,
-        signal: abortSignal,
-        cacheRetention: 'long',
-        sessionId,
-        apiKey: getModelApiKey(model),
-        headers: getProviderHeaders(model, sessionId),
-        onResponse: (response: ProviderResponse) => {
-          providerResponseTelemetry = captureProviderResponse(response, requestStartTime);
-          const telemetry = providerResponseTelemetry;
-          diag.milestone('LLM_HTTP', 'response_received', { ...telemetry });
-          onRunEvent({
-            type: 'model_response_received',
-            runId,
-            turnNumber: turnCount,
-            attempt: requestAttempt,
-            provider: settings.activeProvider,
-            model: settings.activeModel,
-            requestKind: 'main',
-            responseHeadersLatencyMs: telemetry.headersLatencyMs,
-            providerStatus: telemetry.status,
-            providerRequestId: telemetry.requestId,
-            serverTiming: telemetry.serverTiming,
-            upstreamServiceTimeMs: telemetry.upstreamServiceTimeMs,
-            timestamp: '',
+        onRunEvent({
+          type: 'model_request_started',
+          runId,
+          turnNumber: turnCount,
+          attempt: requestAttempt,
+          provider: settings.activeProvider,
+          model: settings.activeModel,
+          requestKind: 'main',
+          timestamp: '',
+        });
+
+        // ===== Streaming Tool Pre-Executor =====
+        // Create executor that can start read-only tools during LLM streaming
+        const attemptExecutor = new StreamingToolExecutor(effectiveTools, {
+          runId,
+          onToolStart,
+          onToolEnd,
+          onToolProgress: (toolCallId, output) => onToolProgress(toolCallId, output),
+          onRunEvent: (event) => onRunEvent(event),
+        });
+        streamingExecutor = attemptExecutor;
+
+        try {
+          const stream = streamSimpleFn(model, piContext, {
+            reasoning: settings.thinkingLevel,
+            signal: abortSignal,
+            cacheRetention: 'long',
+            sessionId,
+            apiKey: getModelApiKey(model),
+            headers: getProviderHeaders(model, sessionId),
+            onResponse: (response: ProviderResponse) => {
+              providerResponseTelemetry = captureProviderResponse(response, requestStartTime);
+              const telemetry = providerResponseTelemetry;
+              diag.milestone('LLM_HTTP', 'response_received', { ...telemetry });
+              onRunEvent({
+                type: 'model_response_received',
+                runId,
+                turnNumber: turnCount,
+                attempt: requestAttempt,
+                provider: settings.activeProvider,
+                model: settings.activeModel,
+                requestKind: 'main',
+                responseHeadersLatencyMs: telemetry.headersLatencyMs,
+                providerStatus: telemetry.status,
+                providerRequestId: telemetry.requestId,
+                serverTiming: telemetry.serverTiming,
+                upstreamServiceTimeMs: telemetry.upstreamServiceTimeMs,
+                timestamp: '',
+              });
+            },
           });
-        },
-      });
 
-      const streamResult = await handleStream({
-        stream,
-        onStream,
-        onRunEvent: (event) => onRunEvent(event),
-        diag,
-        settings: settings,
-        systemPrompt,
-        runId,
-        turnCount,
-        requestAttempt,
-        requestStartTime,
-        requestMsgSummaries,
-        getProviderResponseTelemetry: () => providerResponseTelemetry,
-        // Pre-execute read-only tools as soon as their blocks are complete
-        onToolCallComplete: (tc) => streamingExecutor.onToolCallComplete(tc),
-      });
+          streamResult = await handleStream({
+            stream,
+            onStream,
+            onRunEvent: (event) => onRunEvent(event),
+            diag,
+            settings: settings,
+            systemPrompt,
+            runId,
+            turnCount,
+            requestAttempt,
+            requestStartTime,
+            requestMsgSummaries,
+            getProviderResponseTelemetry: () => providerResponseTelemetry,
+            // Pre-execute read-only tools as soon as their blocks are complete
+            onToolCallComplete: (tc) => attemptExecutor.onToolCallComplete(tc),
+          });
+          break;
+        } catch (streamError) {
+          const canRetry =
+            !abortSignal.aborted &&
+            !isAbortLikeError(streamError) &&
+            isRetryableModelStreamError(streamError) &&
+            requestAttempt < maxStreamAttempts;
+          if (!canRetry) {
+            throw streamError;
+          }
+          const delayMs = getStreamRetryDelayMs(requestAttempt);
+          const errMsg = streamError instanceof Error ? streamError.message : String(streamError);
+          console.warn(
+            `[AgentLoop] Model stream error (attempt ${requestAttempt}/${maxStreamAttempts}): ${errMsg}; retrying in ${delayMs}ms`,
+          );
+          diag.milestone('LLM_RETRY', `attempt ${requestAttempt} failed`, {
+            error: errMsg,
+            delayMs,
+            nextAttempt: requestAttempt + 1,
+          });
+          await waitForStreamRetry(delayMs, abortSignal);
+        }
+      }
+      if (!streamResult) {
+        throw new Error('LLM stream failed without a result');
+      }
 
-      const {
-        assistantText: rawAssistantText,
-        thinkingText,
-        toolCalls: rawToolCalls,
-      } = streamResult;
+      let { assistantText: rawAssistantText, thinkingText, toolCalls: rawToolCalls } = streamResult;
       tokenUsage.input += streamResult.tokenUsage.input;
       tokenUsage.output += streamResult.tokenUsage.output;
       tokenUsage.total += streamResult.tokenUsage.total;
@@ -470,6 +519,19 @@ export async function runAgentLoop(input: AgentLoopInput): Promise<AgentLoopResu
       }
       assistantText = sanitizeStructuredMessageLeak(assistantText);
 
+      // Malformed native tool-call markup (e.g. DeepSeek <｜DSML｜ calls>) or an
+      // empty final turn must not be treated as task completion.
+      const malformedToolMarkup =
+        toolCalls.length === 0 &&
+        (hasMalformedToolCallMarkup(rawAssistantText) ||
+          hasMalformedToolCallMarkup(assistantText) ||
+          hasMalformedToolCallMarkup(thinkingText));
+      if (malformedToolMarkup) {
+        assistantText = stripMalformedToolCallMarkup(assistantText);
+        thinkingText = stripMalformedToolCallMarkup(thinkingText);
+      }
+      const emptyAssistantTurn = toolCalls.length === 0 && assistantText.trim().length === 0;
+
       // ===== Turn Decision =====
       // Compute whether we need another turn based on tool calls and signals.
       const { decision: turnDecision } = computeNeedsFollowUp({
@@ -491,6 +553,57 @@ export async function runAgentLoop(input: AgentLoopInput): Promise<AgentLoopResu
         textLen: assistantText.length,
         assistantTextPreview: assistantText.slice(0, 500),
       });
+
+      // Repair abnormal natural stops before finalizing: malformed tool-call
+      // markup leaked as text (no tool ran) or a completely empty reply.
+      const isNaturalStop =
+        turnDecision.decision === 'stop' && turnDecision.reason === 'no_follow_up';
+      const needsMalformedRepair =
+        isNaturalStop &&
+        malformedToolMarkup &&
+        malformedToolRepairCount < MAX_MALFORMED_TOOL_REPAIRS;
+      const needsEmptyRepair =
+        isNaturalStop &&
+        !malformedToolMarkup &&
+        emptyAssistantTurn &&
+        emptyTurnRepairCount < MAX_EMPTY_TURN_REPAIRS;
+      if (needsMalformedRepair || needsEmptyRepair) {
+        let guidanceText: string;
+        if (needsMalformedRepair) {
+          malformedToolRepairCount += 1;
+          guidanceText =
+            '[运行时校验] 你上一条回复把工具调用写成了普通文本（出现 <｜DSML｜> 原始标记），系统没有执行任何工具。请不要输出 <｜DSML｜> 标记或 suncode.message JSON，改用标准工具调用重新发起你需要的操作，然后继续完成任务。';
+        } else {
+          emptyTurnRepairCount += 1;
+          guidanceText =
+            '[运行时校验] 你上一条回复既没有正文也没有调用任何工具，任务可能尚未完成。请继续：检查当前进度，完成剩余工作，并用工具验证结果后再给出最终总结。';
+        }
+        const repairBlocks: ContentBlock[] = [];
+        if (thinkingText) repairBlocks.push({ type: 'thinking', text: thinkingText });
+        repairBlocks.push({ type: 'text', text: assistantText });
+        contextMessages.push({ role: 'assistant', content: repairBlocks, toolCalls: [] });
+        contextMessages.push({ role: 'user', content: guidanceText });
+        onStream({ type: 'guidance_injected', text: guidanceText });
+        onRunEvent({ type: 'guidance_injected', runId, text: guidanceText, timestamp: '' });
+        onStream({ type: 'turn_end', turnCount, hasToolCalls: false });
+        onRunEvent({
+          type: 'turn_completed',
+          runId,
+          turnNumber: turnCount,
+          hasToolCalls: false,
+          timestamp: '',
+        });
+        loopTurnLimit = Math.max(loopTurnLimit, Math.min(configuredLoopTurnLimit, turnCount + 2));
+        diag.milestone(
+          'RECOVERY',
+          needsMalformedRepair ? 'malformed_tool_call_repair' : 'empty_turn_repair',
+          { turnCount, malformedToolMarkup },
+        );
+        console.log(
+          `[AgentLoop] Repair injected: ${needsMalformedRepair ? 'malformed tool-call markup' : 'empty assistant turn'} (turn ${turnCount})`,
+        );
+        continue;
+      }
 
       // Stop decision — model finished its turn naturally
       if (turnDecision.decision === 'stop') {
@@ -719,7 +832,7 @@ export async function runAgentLoop(input: AgentLoopInput): Promise<AgentLoopResu
       // ===== Execute Tools =====
       // Collect pre-executed results (read-only tools that ran during streaming)
       // and execute remaining deferred (write) tools.
-      const preExecResults = await streamingExecutor.collectAllResults();
+      const preExecResults = streamingExecutor ? await streamingExecutor.collectAllResults() : [];
       const preExecIds = new Set(preExecResults.map((r) => r.toolCallId));
 
       // Determine which tool calls still need execution

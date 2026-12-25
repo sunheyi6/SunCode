@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   createCompletionGateState,
   evaluateCompletionGate,
+  isBashMutationCommand,
   isCompletionGateEnabled,
   isVerificationCommand,
   markCompletionGateRepairUsed,
@@ -68,6 +69,60 @@ describe('isVerificationCommand', () => {
     expect(isVerificationCommand('cat package.json')).toBe(false);
     expect(isVerificationCommand('git status')).toBe(false);
     expect(isVerificationCommand('echo done')).toBe(false);
+  });
+
+  it('accepts common python/node test invocations', () => {
+    expect(isVerificationCommand('python3 -m pytest -q')).toBe(true);
+    expect(isVerificationCommand('python3 test_solution.py')).toBe(true);
+    expect(isVerificationCommand('node --test')).toBe(true);
+    expect(isVerificationCommand('bash run_tests.sh')).toBe(true);
+  });
+});
+
+describe('isBashMutationCommand', () => {
+  it('detects heredoc writes, redirects, and file utilities', () => {
+    expect(isBashMutationCommand("cat > /app/gblock.txt <<'EOF'\nATGC\nEOF")).toBe(true);
+    expect(isBashMutationCommand("python3 - <<'PY'\nprint(1)\nPY")).toBe(true);
+    expect(isBashMutationCommand('echo hello > /app/out.txt')).toBe(true);
+    expect(isBashMutationCommand('echo hello >> /var/log/x.log')).toBe(true);
+    expect(isBashMutationCommand('sed -i s/a/b/ file.txt')).toBe(true);
+    expect(isBashMutationCommand('cp a.txt b.txt')).toBe(true);
+    expect(isBashMutationCommand('mkdir -p /app/images')).toBe(true);
+    expect(isBashMutationCommand('tee /app/result.txt')).toBe(true);
+  });
+
+  it('does not treat read-only inspection as mutation', () => {
+    expect(isBashMutationCommand('ls -la /app')).toBe(false);
+    expect(isBashMutationCommand('cat /app/data.txt')).toBe(false);
+    expect(isBashMutationCommand('grep foo bar.txt')).toBe(false);
+    expect(isBashMutationCommand('python3 -c "print(1)"')).toBe(false);
+    expect(isBashMutationCommand('echo done 2>/dev/null')).toBe(false);
+  });
+});
+
+describe('completion gate with bash-only writes', () => {
+  it('requires verification after a bash heredoc write', () => {
+    const evidence = projectToolResultsToEvidence({
+      sessionId: 's1',
+      runId: 'r1',
+      turnId: 'turn-1',
+      toolResults: [bashResult("cat > /app/out.txt <<'EOF'\nhello\nEOF", 0)],
+      modelBodiesByCallId: new Map(),
+    });
+    const afterWrite = updateCompletionGateFromEvidence(createCompletionGateState(), evidence, 1);
+    expect(afterWrite.materialChangeMade).toBe(true);
+    expect(evaluateCompletionGate(afterWrite).action).toBe('repair');
+
+    const verify = projectToolResultsToEvidence({
+      sessionId: 's1',
+      runId: 'r1',
+      turnId: 'turn-2',
+      toolResults: [bashResult('python3 -m pytest -q', 0, true, 'b2')],
+      modelBodiesByCallId: new Map(),
+    });
+    const afterVerify = updateCompletionGateFromEvidence(afterWrite, verify, 2);
+    expect(afterVerify.hasPassingVerificationAfterChange).toBe(true);
+    expect(evaluateCompletionGate(afterVerify).action).toBe('allow');
   });
 });
 
