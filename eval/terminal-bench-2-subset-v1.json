@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "suncode.terminal_bench_subset.v1",
+  "dataset": "terminal-bench/terminal-bench-2",
+  "seed": "suncode-tb2-v1",
+  "count": 20,
+  "method": "sha256(`${seed}:${name}`) ascending; selected = first count; alternates = next 10",
+  "selected": [
+    "nginx-request-logging",
+    "make-mips-interpreter",
+    "break-filter-js-from-html",
+    "configure-git-webserver",
+    "mailman",
+    "query-optimize",
+    "mcmc-sampling-stan",
+    "reshard-c4-data",
+    "distribution-search",
+    "mteb-leaderboard",
+    "caffe-cifar-10",
+    "rstan-to-pystan",
+    "kv-store-grpc",
+    "multi-source-data-merger",
+    "build-cython-ext",
+    "count-dataset-tokens",
+    "mteb-retrieve",
+    "pytorch-model-cli",
+    "protein-assembly",
+    "bn-fit-modify"
+  ],
+  "alternates": [
+    "constraints-scheduling",
+    "openssl-selfsigned-cert",
+    "sqlite-with-gcov",
+    "extract-elf",
+    "train-fasttext",
+    "polyglot-c-py",
+    "llm-inference-batching-scheduler",
+    "sparql-university",
+    "winning-avg-corewars",
+    "build-pov-ray"
+  ],
+  "replacements": []
+}

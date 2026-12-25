@@ -52,3 +52,7 @@ scripts/bench-agent.ts
 benchmark.env
 /agent/
 harbor/__pycache__/
+
+# eval datasets (downloaded copies, not committed)
+eval/tasks/
+eval/terminal-bench-2-subset-v1/
