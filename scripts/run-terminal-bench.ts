@@ -46,11 +46,13 @@ interface RunnerOptions {
 const defaultModel = process.env.HARBOR_MODEL || process.env.SUNCODE_MODEL || 'deepseek/deepseek-v4-flash';
 const defaultProxy = process.env.SUNCODE_PROXY || process.env.HTTP_PROXY || 'http://127.0.0.1:7897';
 
-const providerApiKeys: Record<BuiltinProvider, string> = {
+const providerApiKeys: Record<string, string> = {
   anthropic: 'ANTHROPIC_API_KEY',
   deepseek: 'DEEPSEEK_API_KEY',
   google: 'GEMINI_API_KEY',
   openai: 'OPENAI_API_KEY',
+  opencode: 'OPENCODE_API_KEY',
+  'opencode-go': 'OPENCODE_API_KEY',
 };
 
 const defaultOptions: RunnerOptions = {
@@ -214,7 +216,7 @@ function buildHarborArgs(options: RunnerOptions, proxyOverlayPath?: string): str
     if (options.settingsPatchB64) {
       args.push('--agent-env', `SUNCODE_SETTINGS_PATCH_B64=${options.settingsPatchB64}`);
     }
-    const apiKeyName = providerApiKeys[options.provider as BuiltinProvider];
+    const apiKeyName = providerApiKeys[options.provider];
     if (apiKeyName) {
       const apiKey = loadApiKey(apiKeyName, options.provider);
       if (options.requireApiKey && !apiKey) {
@@ -429,7 +431,7 @@ Options:
   --agent <name>          Harbor agent (default: suncode_agent:SunCodeAgent)
   --agent-timeout-multiplier <n>
                           Harbor agent timeout multiplier (default: ${defaultOptions.agentTimeoutMultiplier})
-  --provider <name>       deepseek | anthropic | openai | google (default: from model)
+  --provider <name>       deepseek | anthropic | openai | google | opencode | opencode-go (default: from model)
   --model <name>          Harbor model (default: deepseek/deepseek-v4-flash)
   --dataset <name>        Harbor dataset (default: terminal-bench/terminal-bench-2)
   --path <path>           Local Harbor task or dataset directory (avoids registry access)
